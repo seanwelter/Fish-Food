@@ -1,5 +1,7 @@
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import javax.swing.JPanel;
 
@@ -25,7 +27,7 @@ public class GridPanel extends JPanel {
         repaint();
     }
 
-    // Draws the background, the grid lines, and every entity.
+    // Draws the background, the grid lines, every entity, and the winner message.
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -64,5 +66,30 @@ public class GridPanel extends JPanel {
                 g.fillRect(x + 1, y + 1, w - 2, h - 2);
             }
         }
+
+        // Drawn last so the text sits on top of the fish.
+        Entity winner = world.getWinner();
+        if (winner != null) {
+            drawWinnerMessage(g, winner);
+        }
+    }
+
+    // Draws "Best Fish Found" centered inside the given fish.
+    private void drawWinnerMessage(Graphics g, Entity winner) {
+        int cell = Settings.CELL_SIZE_PIXELS;
+        int x = winner.getLocation().getCol() * cell;
+        int y = winner.getLocation().getRow() * cell;
+        int w = winner.getColCount() * cell;
+        int h = winner.getRowCount() * cell;
+
+        String message = "Best Fish Found";
+        g.setFont(g.getFont().deriveFont(Font.BOLD));
+        FontMetrics metrics = g.getFontMetrics();
+
+        int textX = x + (w - metrics.stringWidth(message)) / 2;
+        int textY = y + (h - metrics.getHeight()) / 2 + metrics.getAscent();
+
+        g.setColor(Color.BLACK);
+        g.drawString(message, textX, textY);
     }
 }

@@ -11,39 +11,39 @@ import javax.swing.Timer;
 // RUN THIS CLASS to see the animation.
 public class MainWindow implements ActionListener {
 
-    private World world;
-    private GridPanel gridPanel;
-    private JButton playButton;
-    private JButton resetButton;
-    private Timer timer;
+	private World world;
+	private GridPanel gridPanel;
+	private JButton playButton;
+	private JButton resetButton;
+	private Timer timer;
 
-    // Builds and shows the window.
-    public MainWindow() {
-        world = RandomFactory.createStartingWorld();
-        gridPanel = new GridPanel(world);
+	// Builds and shows the window.
+	public MainWindow() {
+		world = RandomFactory.createStartingWorld();
+		gridPanel = new GridPanel(world);
 
-        playButton = new JButton("Play");
-        resetButton = new JButton("Reset");
-        playButton.addActionListener(this);
-        resetButton.addActionListener(this);
+		playButton = new JButton("Play");
+		resetButton = new JButton("Reset");
+		playButton.addActionListener(this);
+		resetButton.addActionListener(this);
 
-        timer = new Timer(Settings.TURN_DELAY_MS, this);
+		timer = new Timer(Settings.TURN_DELAY_MS, this);
 
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.add(playButton);
-        buttonPanel.add(resetButton);
+		JPanel buttonPanel = new JPanel();
+		buttonPanel.add(playButton);
+		buttonPanel.add(resetButton);
 
-        JFrame frame = new JFrame("Fish World");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(gridPanel, BorderLayout.CENTER);
-        frame.add(buttonPanel, BorderLayout.SOUTH);
-        frame.pack();
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
-    }
+		JFrame frame = new JFrame("Fish World");
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.add(gridPanel, BorderLayout.CENTER);
+		frame.add(buttonPanel, BorderLayout.SOUTH);
+		frame.pack();
+		frame.setLocationRelativeTo(null);
+		frame.setVisible(true);
+	}
 
-    // Called when a button is clicked or the timer ticks.
-    public void actionPerformed(ActionEvent event) {
+	// Called when a button is clicked or the timer ticks.
+	public void actionPerformed(ActionEvent event) {
         Object source = event.getSource();
         if (source == playButton) {
             togglePlay();
@@ -52,30 +52,41 @@ public class MainWindow implements ActionListener {
         } else {
             world.takeTurn();
             gridPanel.repaint();
+            if (world.isOver()) {
+                finishGame();
+            }
         }
-    }
+	}
 
-    // Starts the timer if it is stopped, or stops it if it is running.
-    private void togglePlay() {
-        if (timer.isRunning()) {
-            timer.stop();
-            playButton.setText("Play");
-        } else {
-            timer.start();
-            playButton.setText("Pause");
-        }
-    }
+	// Starts the timer if it is stopped, or stops it if it is running.
+	private void togglePlay() {
+		if (timer.isRunning()) {
+			timer.stop();
+			playButton.setText("Play");
+		} else {
+			timer.start();
+			playButton.setText("Pause");
+		}
+	}
+	
+	// Stops the animation and locks the Play button until Reset is pressed.
+	private void finishGame() {
+	    timer.stop();
+	    playButton.setText("Play");
+	    playButton.setEnabled(false);
+	}
 
-    // Stops the animation and builds a brand new starting world.
-    private void reset() {
-        timer.stop();
-        playButton.setText("Play");
-        world = RandomFactory.createStartingWorld();
-        gridPanel.setWorld(world);
-    }
+	// Stops the animation and builds a brand new starting world.
+	private void reset() {
+		timer.stop();
+		playButton.setText("Play");
+		world = RandomFactory.createStartingWorld();
+		gridPanel.setWorld(world);
+		playButton.setEnabled(true);
+	}
 
-    // Starts the graphical program.
-    public static void main(String[] args) {
-        new MainWindow();
-    }
+	// Starts the graphical program.
+	public static void main(String[] args) {
+		new MainWindow();
+	}
 }

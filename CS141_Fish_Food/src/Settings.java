@@ -3,24 +3,25 @@
 public class Settings {
 
     // Number of columns in the grid.
-    public static int GRID_WIDTH = 40;
+    public static int GRID_WIDTH = 30;
 
     // Number of rows in the grid.
-    public static int GRID_HEIGHT = 15;
+    public static int GRID_HEIGHT = 30;
 
     // How many fish are placed when the world is created.
     public static int START_FISH = 8;
 
-    // How many food items are placed when the world is created.
-    public static int START_FOOD = 8;
+    // How many food items are placed when the world is created. A high number
+    // here gives the fish an initial "burst" of food to feed on.
+    public static int START_FOOD = 60;
 
     // How many turns in a row a fish can go without eating before it starves
     // (and shrinks, or dies if it was already as small as it can get).
-    public static int TURNS_BEFORE_STARVING = 6;
+    public static int TURNS_BEFORE_STARVING = 5;
 
-    // Chance (whole number, 0 to 100) that food appears in EACH empty cell on EACH turn.
-    // For example, 1 means each empty cell has a 1% chance every turn.
-    public static int FOOD_RESPAWN_PERCENT = 1;
+    // Chance (whole number, 0 to 100) that ONE new food item appears in a random
+    // empty cell on each turn. For example, 25 means about one new food every 4 turns.
+    public static int NEW_FOOD_CHANCE_PERCENT = 25;
 
     // Time between turns in the window, in milliseconds (smaller = faster).
     public static int TURN_DELAY_MS = 300;
